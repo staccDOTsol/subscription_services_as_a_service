@@ -85,7 +85,7 @@ export class NewUri implements NewUriArgs {
    */
   static gpaBuilder(
     programId: web3.PublicKey = new web3.PublicKey(
-      'FTzBpXFpVYbhaaUhXyw2cHZrSYeMTfidybroFKocacZF'
+      'GR8qnkCuwBM3aLkAdMQyy3n6NacecPha7xhwkmLEVNBM'
     )
   ) {
     return beetSolana.GpaBuilder.fromStruct(programId, newUriBeet)

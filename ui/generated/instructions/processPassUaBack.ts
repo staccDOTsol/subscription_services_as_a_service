@@ -54,7 +54,7 @@ export const processPassUaBackInstructionDiscriminator = [
  */
 export function createProcessPassUaBackInstruction(
   accounts: ProcessPassUaBackInstructionAccounts,
-  programId = new web3.PublicKey('5F6oQHdPrQBLdENyhWUAE4mCUN13ZewVxi5yBnZFb9LW')
+  programId = new web3.PublicKey('GR8qnkCuwBM3aLkAdMQyy3n6NacecPha7xhwkmLEVNBM')
 ) {
   const [data] = processPassUaBackStruct.serialize({
     instructionDiscriminator: processPassUaBackInstructionDiscriminator,

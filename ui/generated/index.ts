@@ -77,7 +77,7 @@ export class FanoutClient {
   wallet: Wallet
   provider: AnchorProvider
 
-  static ID = new PublicKey('FTzBpXFpVYbhaaUhXyw2cHZrSYeMTfidybroFKocacZF')
+  static ID = new PublicKey('GR8qnkCuwBM3aLkAdMQyy3n6NacecPha7xhwkmLEVNBM')
 
   static async init(
     connection: Connection,
@@ -165,7 +165,7 @@ export class FanoutClient {
     }
     try {
       const sig = await this.connection.sendRawTransaction(tx.serialize(), {
-        skipPreflight: true,
+        skipPreflight: false,
       })
       return {
         RpcResponseAndContext: await this.connection.confirmTransaction(
@@ -204,7 +204,7 @@ export class FanoutClient {
     programId: PublicKey = FanoutClient.ID
   ): Promise<[PublicKey, number]> {
     return await PublicKey.findProgramAddress(
-      [Buffer.from('fanout-config'), Buffer.from(name)],
+      [Buffer.from('FUS00r-config'), Buffer.from(name)],
       programId
     )
   }
@@ -215,7 +215,7 @@ export class FanoutClient {
     programId: PublicKey = FanoutClient.ID
   ): Promise<[PublicKey, number]> {
     return await PublicKey.findProgramAddress(
-      [Buffer.from('fanout-config'), fanout.toBuffer(), mint.toBuffer()],
+      [Buffer.from('FUS00r-config'), fanout.toBuffer(), mint.toBuffer()],
       programId
     )
   }
@@ -227,7 +227,7 @@ export class FanoutClient {
   ): Promise<[PublicKey, number]> {
     return await PublicKey.findProgramAddress(
       [
-        Buffer.from('fanout-membership'),
+        Buffer.from('FUS00r-membership'),
         fanout.toBuffer(),
         membershipKey.toBuffer(),
       ],
@@ -243,7 +243,7 @@ export class FanoutClient {
   ): Promise<[PublicKey, number]> {
     return await PublicKey.findProgramAddress(
       [
-        Buffer.from('fanout-membership'),
+        Buffer.from('FUS00r-membership'),
         fanoutForMintConfig.toBuffer(),
         membershipKey.toBuffer(),
         fanoutMint.toBuffer(),
@@ -267,7 +267,7 @@ export class FanoutClient {
     programId: PublicKey = FanoutClient.ID
   ): Promise<[PublicKey, number]> {
     return await PublicKey.findProgramAddress(
-      [Buffer.from('fanout-new-uri'), fanoutAccountKey.toBuffer(), wallet.toBuffer()],
+      [Buffer.from('FUS00r-new-uri'), fanoutAccountKey.toBuffer(), wallet.toBuffer()],
       programId
     )
   }
@@ -277,7 +277,7 @@ export class FanoutClient {
     programId: PublicKey = FanoutClient.ID
   ): Promise<[PublicKey, number]> {
     return await PublicKey.findProgramAddress(
-      [Buffer.from('fanout-native-account'), fanoutAccountKey.toBuffer()],
+      [Buffer.from('FUS00r-native-account'), fanoutAccountKey.toBuffer()],
       programId
     )
   }
@@ -298,7 +298,29 @@ export class FanoutClient {
     console.log(3)
     const instructions: TransactionInstruction[] = []
     const signers: Signer[] = []
+    let dec = parseInt(opts.decimals)
     let membershipMint = NATIVE_MINT
+   dec = 6
+    let traits1 = opts.traits 
+let atts1 = opts.atts
+let traits = []
+let atts = []
+for (var att of atts1){
+  att = (att) * 10 ** dec
+  atts.push(att)
+}
+for (var t of opts.descs){
+console.log(t)
+  for (var tr of traits1){
+    
+    traits.push(tr+'-'+(t).toString())
+      }
+    }
+    console.log(traits)
+ // traits = []
+ // atts = []
+console.log(atts.length)
+console.log(traits.length)
 
     instructions.push(
       createProcessInitInstruction(
@@ -310,6 +332,8 @@ export class FanoutClient {
         },
         {
           args: {
+            shares: atts,
+            traitOptions: traits,
             mint,
             bumpSeed: fanoutConfigBumpSeed,
             nativeAccountBumpSeed: holdingAccountBumpSeed,
@@ -319,6 +343,7 @@ export class FanoutClient {
         }
       )
     )
+    console.log(...instructions)
     return {
       output: {
         fanout: fanoutConfig,

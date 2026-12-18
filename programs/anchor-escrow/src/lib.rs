@@ -7,10 +7,10 @@ pub mod utils;
 use crate::processors::update_metadata::arg::{UpdateArgs, NewUriArgs};
 
 use processors::*;
-declare_id!("FTzBpXFpVYbhaaUhXyw2cHZrSYeMTfidybroFKocacZF");
+declare_id!("GR8qnkCuwBM3aLkAdMQyy3n6NacecPha7xhwkmLEVNBM");
 
 #[program]
-pub mod update_metadata {
+pub mod fus00r {
 
     use super::*;
 

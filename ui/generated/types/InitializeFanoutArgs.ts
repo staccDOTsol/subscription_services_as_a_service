@@ -10,9 +10,15 @@ import * as web3 from '@solana/web3.js'
 import * as beetSolana from '@metaplex-foundation/beet-solana'
 export type InitializeFanoutArgs = {
   bumpSeed: number
+  traits: string []
+  descs: string []
+  atts: number []
+  decimals: number
   nativeAccountBumpSeed: number
   name: string
   totalShares: beet.bignum
+  shares: beet.bignum[]
+  traitOptions: string[]
   mint: web3.PublicKey
 }
 
@@ -27,6 +33,8 @@ export const initializeFanoutArgsBeet =
       ['nativeAccountBumpSeed', beet.u8],
       ['name', beet.utf8String],
       ['totalShares', beet.u64],
+      ['shares', beet.array(beet.u64)],
+      ['traitOptions', beet.array(beet.utf8String)],
       ['mint', beetSolana.publicKey],
     ],
     'InitializeFanoutArgs'

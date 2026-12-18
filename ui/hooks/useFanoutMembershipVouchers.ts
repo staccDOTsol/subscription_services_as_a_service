@@ -9,7 +9,7 @@ import { AccountData } from '@cardinal/token-manager'
 import { FanoutMembershipVoucher } from '../generated'
 
 const HYDRA_PROGRAM_ID = new PublicKey(
-  '5F6oQHdPrQBLdENyhWUAE4mCUN13ZewVxi5yBnZFb9LW'
+  'GR8qnkCuwBM3aLkAdMQyy3n6NacecPha7xhwkmLEVNBM'
 )
 
 export const useFanoutMembershipVouchers = () => {

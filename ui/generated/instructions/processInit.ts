@@ -74,7 +74,7 @@ export const processInitInstructionDiscriminator = [
 export function createProcessInitInstruction(
   accounts: ProcessInitInstructionAccounts,
   args: ProcessInitInstructionArgs,
-  programId = new web3.PublicKey('5F6oQHdPrQBLdENyhWUAE4mCUN13ZewVxi5yBnZFb9LW')
+  programId = new web3.PublicKey('GR8qnkCuwBM3aLkAdMQyy3n6NacecPha7xhwkmLEVNBM')
 ) {
   const [data] = processInitStruct.serialize({
     instructionDiscriminator: processInitInstructionDiscriminator,

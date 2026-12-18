@@ -13,7 +13,7 @@ import * as splToken from '@solana/spl-token'
 import { shortPubKey } from 'common/utils'
 
 export const HYDRA_PROGRAM_ID = new PublicKey(
-  '5F6oQHdPrQBLdENyhWUAE4mCUN13ZewVxi5yBnZFb9LW'
+  'GR8qnkCuwBM3aLkAdMQyy3n6NacecPha7xhwkmLEVNBM'
 )
 
 export type FanoutMintData = {

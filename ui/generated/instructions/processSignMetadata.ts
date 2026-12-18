@@ -89,7 +89,7 @@ export const processSignMetadataInstructionDiscriminator = [
 export function createProcessSignMetadataInstruction(
   accounts: ProcessSignMetadataInstructionAccounts,
   args: ProcessSignMetadataInstructionArgs,
-  programId = new web3.PublicKey('FTzBpXFpVYbhaaUhXyw2cHZrSYeMTfidybroFKocacZF')
+  programId = new web3.PublicKey('GR8qnkCuwBM3aLkAdMQyy3n6NacecPha7xhwkmLEVNBM')
 ) {
   const [data] = processSignMetadataStruct.serialize({
     instructionDiscriminator: processSignMetadataInstructionDiscriminator,

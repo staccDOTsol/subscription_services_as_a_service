@@ -1,10 +1,12 @@
 [features]
 seeds = false
 [programs.localnet]
-update_metadata = "5F6oQHdPrQBLdENyhWUAE4mCUN13ZewVxi5yBnZFb9LW"
+FUS00r = "GR8qnkCuwBM3aLkAdMQyy3n6NacecPha7xhwkmLEVNBM"
 
 [programs.devnet]
-update_metadata = "5F6oQHdPrQBLdENyhWUAE4mCUN13ZewVxi5yBnZFb9LW"
+FUS00r = "GR8qnkCuwBM3aLkAdMQyy3n6NacecPha7xhwkmLEVNBM"
+[programs.mainnet]
+FUS00r = "GR8qnkCuwBM3aLkAdMQyy3n6NacecPha7xhwkmLEVNBM"
 [registry]
 url = "https://anchor.projectserum.com"
 

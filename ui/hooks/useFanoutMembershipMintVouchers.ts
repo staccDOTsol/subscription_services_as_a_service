@@ -9,7 +9,7 @@ import { useDataHook } from './useDataHook'
 import { AccountData } from '@cardinal/token-manager'
 
 const HYDRA_PROGRAM_ID = new PublicKey(
-  '5F6oQHdPrQBLdENyhWUAE4mCUN13ZewVxi5yBnZFb9LW'
+  'GR8qnkCuwBM3aLkAdMQyy3n6NacecPha7xhwkmLEVNBM'
 )
 
 export const useFanoutMembershipMintVouchers = (

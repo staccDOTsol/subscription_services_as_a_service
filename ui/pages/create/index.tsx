@@ -11,14 +11,19 @@ import { asWallet } from 'common/Wallets'
 import type { NextPage } from 'next'
 import { useEnvironmentCtx } from 'providers/EnvironmentProvider'
 import { useState } from 'react'
+import { VscLaw } from 'react-icons/vsc'
 
 const Home: NextPage = () => {
   const { connection } = useEnvironmentCtx()
   const wallet = useWallet()
   const [walletName, setWalletName] = useState<undefined | string>(undefined)
   const [mint, setMint] = useState<undefined | string>(undefined)
-  const [totalShares, setTotalShares] = useState<undefined | number>(undefined)
+  const [totalShares, setTotalShares] = useState<undefined | number>(10000)
   const [success, setSuccess] = useState(false)
+  const [decimals, setDecimals] = useState<number>(0)
+  const [atts, setAtts]  = useState<number[]>([])
+  const [traits, setTraits] = useState< string []>(["end_date"])
+  const [descs, setDescs] = useState< string []>(["end_date"])
   const [remetadat00rWalletMembers, setRemetadat00rWalletMembers] = useState<
     { memberKey?: string; shares?: number }[]
   >([{ memberKey: undefined, shares: undefined }])
@@ -53,44 +58,39 @@ const Home: NextPage = () => {
       } catch (e) {}
       console.log(nativeAccountId.toBase58())
       let transaction = new Transaction()
-      const dec = (
-        await connection.getParsedTokenAccountsByOwner(
-          wallet.publicKey as PublicKey,
-          {
-            mint: new PublicKey(mint as string),
-          }
-        )
-      ).value[0]?.account.data.parsed.info.tokenAmount.decimals
-      let shares = totalShares * 10 ** dec
+      setTimeout(async function(){
+      
+      let shares = totalShares * 10 ** decimals
       console.log(shares)
-      transaction.add(
-        ...(
-          await fanoutSdk.initializeFanoutInstructions(
-            {
-              mint: new PublicKey(mint as string),
-              totalShares: shares,
-              name: walletName,
+      console.log(shares)
+      let eh = await fanoutSdk.initializeFanoutInstructions(
+        // @ts-ignore
+        {
+          decimals,
+          traits,
+          atts,
+          descs,
+          mint: new PublicKey(mint as string),
+          totalShares: shares,
+          name: walletName,
 
-              bumpSeed: 250,
-              nativeAccountBumpSeed: 250,
-            },
-            new PublicKey(mint as string)
-          )
-        ).instructions
+          bumpSeed: 249,
+          nativeAccountBumpSeed: 249,
+        },
+        new PublicKey(mint as string)
       )
-      transaction.add(
-        ...(
-          await fanoutSdk.addMemberWalletInstructions(
-            fanoutId,
-            wallet.publicKey as PublicKey
-          )
-        ).instructions
+      transaction.add(...eh.instructions)
+      let eh2 = await fanoutSdk.addMemberWalletInstructions(
+        fanoutId,
+        wallet.publicKey as PublicKey
       )
+      transaction.add(...eh2.instructions)
       await executeTransaction(connection, wallet as Wallet, transaction, {
-        confirmOptions: { skipPreflight: true },
+        confirmOptions: { skipPreflight: false },
       })
 
       setSuccess(true)
+    }, 1000)
     } catch (e) {
       notify({
         message: `Error creating remetadat00r wallet`,
@@ -99,7 +99,13 @@ const Home: NextPage = () => {
       })
     }
   }
-
+  function handleSetAtts(val: string){
+    let atts : number [] = []
+    for (var att of val.split(',')){
+      atts.push(parseInt(att))
+    }
+    setAtts(atts)
+  }
   return (
     <div className="bg-white h-screen max-h-screen">
       <Header />
@@ -142,22 +148,7 @@ const Home: NextPage = () => {
               value={walletName}
             />
           </div>
-          <div className="w-full mb-6">
-            <label
-              className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2"
-              htmlFor="grid-first-name"
-            >
-              Amount of Tokens to Charge
-            </label>
-            <input
-              className="appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white"
-              name="grid-first-name"
-              type="text"
-              onChange={(e) => {
-                setTotalShares(parseInt(e.target.value))
-              }}
-            />
-          </div>
+         
           <div className="w-full mb-6">
             <label
               className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2"
@@ -171,6 +162,79 @@ const Home: NextPage = () => {
               type="text"
               onChange={(e) => {
                 setMint(e.target.value)
+              }}
+            />
+          </div>
+          <div className="w-full mb-6">
+            <label
+              className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2"
+              htmlFor="grid-first-name"
+            >
+              How many decimals in mint?
+            </label>
+            <input
+              className="appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white"
+              name="grid-first-name"
+              type="text"
+              onChange={(e) => {
+                setDecimals(parseInt(e.target.value))
+              }}
+            />
+          </div>
+          <div className="w-full mb-6">
+            <label
+              className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2"
+              htmlFor="grid-first-name"
+            >
+              Enter the traits that you would like to charge to update with.. this is an array so it&apos;ll look like trait1,trait2
+            </label>
+            <label 
+              className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2"
+              htmlFor="grid-first-name"
+            > In the case of subscriptions, enter at least end_date</label>
+            <input
+              className="appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white"
+              name="grid-first-name"
+              type="text"
+              onChange={(e) => {
+                setTraits(e.target.value.split(','))
+              }}
+            />
+          </div>
+          <div className="w-full mb-6">
+            <label
+              className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2"
+              htmlFor="grid-first-name"
+            >
+              Enter the descriptions for these traits
+            </label>
+           
+            <input
+              className="appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white"
+              name="grid-first-name"
+              type="text"
+              onChange={(e) => {
+                setDescs(e.target.value.split(','))
+              }}
+            />
+          </div>
+          <div className="w-full mb-6">
+            <label
+              className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2"
+              htmlFor="grid-first-name"
+            >
+              In the same order as above, enter the amount in your tokens to charge for each trait, as, say, 1000,2000,5000.
+            </label>
+            <label 
+              className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2"
+              htmlFor="grid-first-name"
+            > In the case of subscriptions, they can renew whenever and it extends their subscription a month.</label>
+            <input
+              className="appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white"
+              name="grid-first-name"
+              type="text"
+              onChange={(e) => {
+                handleSetAtts(e.target.value)
               }}
             />
           </div>
